@@ -1,5 +1,10 @@
 # Changelog
 
+## v4.8.0 - 2026-11-25
+
+### Changed
+- Het zoeken naar klanten voor een afnemer gebruikt de scope `customers()` en de catalogus volgt een wijziging van `is_superadmin` in plaats van de oude kolom `role` (vereist dashed-core ^4.124).
+
 ## v4.7.0 - 2026-11-16
 
 ### Added

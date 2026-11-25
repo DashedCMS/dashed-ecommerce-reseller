@@ -75,7 +75,7 @@ class DashedEcommerceResellerServiceProvider extends PackageServiceProvider
         // App\Models\User, het CMS soms de basisklasse; allebei aanmelden.
         foreach ($this->userModelClasses() as $class) {
             $class::updated(function ($user): void {
-                if ($user->wasChanged(['price_group_id', 'has_custom_pricing', 'role'])) {
+                if ($user->wasChanged(['price_group_id', 'has_custom_pricing', 'is_superadmin'])) {
                     CatalogSyncSubscriber::usersChanged([$user->getKey()]);
                 }
             });

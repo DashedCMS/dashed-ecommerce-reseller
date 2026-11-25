@@ -244,8 +244,7 @@ class ResellerResource extends Resource
     public static function searchCustomers(string $search): array
     {
         $query = User::query()
-            ->where('role', 'customer')
-            ->whereDoesntHave('roles');
+            ->customers();
 
         return TokenizedSearch::apply($query, $search, ['first_name', 'last_name', 'email', 'company'])
             ->limit(50)

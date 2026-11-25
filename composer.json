@@ -19,7 +19,7 @@
     ],
     "require": {
         "php": "^8.4",
-        "dashed/dashed-core": "^4.71",
+        "dashed/dashed-core": "^4.124",
         "dashed/dashed-ecommerce-core": "*",
         "spatie/laravel-package-tools": "^1.16"
     },
