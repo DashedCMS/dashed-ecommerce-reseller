@@ -29,6 +29,23 @@ class ProductPresenter
         $siteId = $profile->siteId();
         $firstLocale = $locales[0] ?? app()->getLocale();
 
+        // Prijs, voorraad en zichtbaarheid van de site van dit assortiment.
+        if (method_exists($product, 'useSite')) {
+            $product->useSite($siteId);
+        }
+
+        try {
+            return $this->presentForSite($product, $profile, $locales, $siteId, $firstLocale);
+        } finally {
+            if (class_exists(\Dashed\DashedEcommerceCore\Classes\ProductSiteOverlay::class)) {
+                \Dashed\DashedEcommerceCore\Classes\ProductSiteOverlay::restore($product);
+                $product->flushPriceMemo();
+            }
+        }
+    }
+
+    private function presentForSite(Product $product, ResellerProfile $profile, array $locales, string $siteId, string $firstLocale): array
+    {
         $data = ContextScope::run($siteId, $firstLocale, fn () => [
             'id' => (int) $product->id,
             'product_group_id' => $product->product_group_id ? (int) $product->product_group_id : null,

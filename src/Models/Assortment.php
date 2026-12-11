@@ -61,7 +61,7 @@ class Assortment extends Model
         $exclude = $this->ruleIds(AssortmentRule::MODE_EXCLUDE);
 
         $query = Product::query()
-            ->where('dashed__products.public', 1)
+            ->publicForSite((string) $this->site_id)
             ->whereJsonContains('dashed__products.site_ids', $this->site_id);
 
         if ($this->include_all) {
