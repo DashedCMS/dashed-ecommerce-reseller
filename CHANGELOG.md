@@ -1,5 +1,10 @@
 # Changelog
 
+## v4.9.0 - 2026-12-11
+
+### Changed
+- De catalogus gebruikt prijs, voorraad en zichtbaarheid van de site van het assortiment.
+
 ## v4.8.0 - 2026-11-25
 
 ### Changed
